@@ -1,0 +1,664 @@
+{
+ "Report 1 - highest-risk payments": {
+  "engine": "Gemini `gemini-2.5-flash` - output recorded live on 2026-11-22 16:03 UTC for this exact evidence, replayed because no GEMINI_API_KEY is set (add the key to call Gemini live)",
+  "batch_summary": "All three payments exhibit very high fraud scores and flags, indicating high risk. Payments 3415461 and 3452731 are approved by policy due to negative net values for other actions, and will be logged for monitoring. Payment 3468450 is recommended for verification by policy due to a positive net value. The analyst should prioritize transaction 3468450 for immediate action.",
+  "call": {
+   "model": "gemini-2.5-flash",
+   "latency_s": 23.2,
+   "models_tried": [
+    "gemini-2.5-flash"
+   ],
+   "prompt_tokens": 4752,
+   "output_tokens": 1750
+  },
+  "reports": [
+   {
+    "transaction_id": "3415461",
+    "risk_level": "high",
+    "summary": "This payment has a very high fraud score and flag, driven by multiple masked count and engineered features, despite the policy recommending approval due to low expected savings.",
+    "observations": [
+     {
+      "statement": "A very high fraud score of 0.9978 and a fraud flag of 1 indicate a high risk level.",
+      "evidence": [
+       "model_output.fraud_score",
+       "model_output.fraud_flag"
+      ]
+     },
+     {
+      "statement": "The payment amount is low at 35.412, placing it in the 19.5th percentile.",
+      "evidence": [
+       "payment.amount",
+       "payment.amount_percentile"
+      ]
+     },
+     {
+      "statement": "The transaction occurred in the early morning at hour 5.0.",
+      "evidence": [
+       "payment.hour_of_day"
+      ]
+     },
+     {
+      "statement": "Both the purchaser and recipient emails are from gmail.com.",
+      "evidence": [
+       "payment.purchaser_email",
+       "payment.recipient_email"
+      ]
+     },
+     {
+      "statement": "The device used is mobile with a mobile safari generic browser.",
+      "evidence": [
+       "payment.device_type",
+       "payment.browser"
+      ]
+     },
+     {
+      "statement": "Significant risk drivers include high values for masked count features C1 (116.0) and C12 (83.0), and engineered Vesta features V258 (15.0), V187 (3.0), and V257 (5.0).",
+      "evidence": [
+       "risk_drivers_up"
+      ]
+     }
+    ],
+    "assumptions": [
+     "The high values for masked count features C1 and C12 suggest unusual activity patterns associated with this transaction, which is plausible given the high fraud score.",
+     "The early morning transaction time (hour 5.0) could indicate activity outside typical user behavior, which is plausible given the high fraud score."
+    ],
+    "missing_information": [
+     "device information is missing, which limits the ability to assess the specific device characteristics contributing to risk."
+    ],
+    "recommendation": "approve",
+    "agrees_with_policy": true,
+    "rationale": "The policy recommends approval as it yields the highest net value (0.00) compared to verification (-1.57) and review (-52.20). The expected saving if reviewed (27.8) is below the shadow price for review (80.0), and expected saving if verified (18.43) is below the shadow price for verify (20.0).",
+    "next_steps_for_analyst": [
+     "The policy approves this payment because its expected saving is below the price of a scarce slot (small exposure: 35.412), and the payment is logged for post-hoc monitoring because fraud_flag is a monitoring signal. This does not add a manual review."
+    ]
+   },
+   {
+    "transaction_id": "3452731",
+    "risk_level": "high",
+    "summary": "This payment exhibits a very high fraud score and flag, driven by multiple masked count and engineered features, but the policy recommends approval due to negative net values for other actions.",
+    "observations": [
+     {
+      "statement": "A very high fraud score of 0.9983 and a fraud flag of 1 indicate significant risk.",
+      "evidence": [
+       "model_output.fraud_score",
+       "model_output.fraud_flag"
+      ]
+     },
+     {
+      "statement": "The payment amount is low at 29.757, placing it in the 14.0th percentile.",
+      "evidence": [
+       "payment.amount",
+       "payment.amount_percentile"
+      ]
+     },
+     {
+      "statement": "The transaction occurred in the evening at hour 19.0.",
+      "evidence": [
+       "payment.hour_of_day"
+      ]
+     },
+     {
+      "statement": "Both the purchaser and recipient emails are from gmail.com.",
+      "evidence": [
+       "payment.purchaser_email",
+       "payment.recipient_email"
+      ]
+     },
+     {
+      "statement": "The device used is a desktop with Chrome 65.0 browser.",
+      "evidence": [
+       "payment.device_type",
+       "payment.browser"
+      ]
+     },
+     {
+      "statement": "Key risk drivers include masked count features C1 (32.0), C12 (28.0), C11 (28.0), C13 (1.0), and engineered Vesta feature V258 (3.0).",
+      "evidence": [
+       "risk_drivers_up"
+      ]
+     }
+    ],
+    "assumptions": [
+     "The elevated values for masked count features C1, C12, C11, and C13 suggest unusual transaction patterns, which is plausible given the high fraud score."
+    ],
+    "missing_information": [
+     "device information is missing, which limits the ability to assess specific device characteristics."
+    ],
+    "recommendation": "approve",
+    "agrees_with_policy": true,
+    "rationale": "The policy recommends approval as it yields the highest net value (0.00) compared to verification (-4.67) and review (-57.27). The expected saving if reviewed (22.73) is below the shadow price for review (80.0), and expected saving if verified (15.33) is below the shadow price for verify (20.0).",
+    "next_steps_for_analyst": [
+     "The policy approves this payment because its expected saving is below the price of a scarce slot (small exposure: 29.757), and the payment is logged for post-hoc monitoring because fraud_flag is a monitoring signal. This does not add a manual review."
+    ]
+   },
+   {
+    "transaction_id": "3468450",
+    "risk_level": "high",
+    "summary": "This payment has a very high fraud score and flag, driven by masked count and engineered features, leading the policy to recommend verification due to a positive net value.",
+    "observations": [
+     {
+      "statement": "A very high fraud score of 0.9978 and a fraud flag of 1 indicate significant risk.",
+      "evidence": [
+       "model_output.fraud_score",
+       "model_output.fraud_flag"
+      ]
+     },
+     {
+      "statement": "The payment amount is moderate at 96.708, placing it in the 58.0th percentile.",
+      "evidence": [
+       "payment.amount",
+       "payment.amount_percentile"
+      ]
+     },
+     {
+      "statement": "The transaction occurred in the evening at hour 20.0.",
+      "evidence": [
+       "payment.hour_of_day"
+      ]
+     },
+     {
+      "statement": "Both the purchaser and recipient emails are from gmail.com.",
+      "evidence": [
+       "payment.purchaser_email",
+       "payment.recipient_email"
+      ]
+     },
+     {
+      "statement": "The device used is a desktop with Chrome 65.0 browser.",
+      "evidence": [
+       "payment.device_type",
+       "payment.browser"
+      ]
+     },
+     {
+      "statement": "Significant risk drivers include masked count feature C1 (15.0) and engineered Vesta features V258 (5.0), V44 (6.0), V187 (5.0), and V257 (5.0).",
+      "evidence": [
+       "risk_drivers_up"
+      ]
+     }
+    ],
+    "assumptions": [
+     "The elevated values for masked count feature C1 and engineered Vesta features suggest unusual transaction patterns, which is plausible given the high fraud score."
+    ],
+    "missing_information": [
+     "device information is missing, which limits the ability to assess specific device characteristics."
+    ],
+    "recommendation": "verify",
+    "agrees_with_policy": true,
+    "rationale": "The policy recommends verification as it yields the highest net value (32.07) compared to approval (0.00) and review (2.84). The expected saving if verified (52.07) exceeds the shadow price for verify (20.0).",
+    "next_steps_for_analyst": [
+     "Send the verification challenge to the client and act on its result."
+    ]
+   }
+  ],
+  "audit": [
+   {
+    "observations": 6,
+    "citations": 10,
+    "citations_valid": 10,
+    "numbers_checked": 10,
+    "numbers_traced": 10,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   },
+   {
+    "observations": 6,
+    "citations": 10,
+    "citations_valid": 10,
+    "numbers_checked": 11,
+    "numbers_traced": 11,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   },
+   {
+    "observations": 6,
+    "citations": 10,
+    "citations_valid": 10,
+    "numbers_checked": 11,
+    "numbers_traced": 11,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   }
+  ]
+ },
+ "Report 2 - missing information": {
+  "engine": "Gemini `gemini-2.5-flash` - output recorded live on 2026-11-22 16:04 UTC for this exact evidence, replayed because no GEMINI_API_KEY is set (add the key to call Gemini live)",
+  "batch_summary": "Two payments were reviewed. Transaction 3432333 is recommended for verification due to its high fraud score and positive net value for intervention, while transaction 3430989 is approved despite a high fraud flag because its expected saving is below the cost of intervention. Analysts should prioritize transaction 3432333.",
+  "call": {
+   "model": "gemini-2.5-flash",
+   "latency_s": 25.2,
+   "models_tried": [
+    "gemini-2.5-flash"
+   ],
+   "prompt_tokens": 3451,
+   "output_tokens": 1872
+  },
+  "reports": [
+   {
+    "transaction_id": "3430989",
+    "risk_level": "high",
+    "summary": "The payment has a high fraud score percentile driven by several masked count features, despite a low transaction amount and a debit card, and is approved by policy due to low net value for intervention.",
+    "observations": [
+     {
+      "statement": "The fraud score is 0.7003, placing it in the 98.5th percentile of recent payments, and the fraud flag is active.",
+      "evidence": [
+       "fraud_score",
+       "score_percentile_vs_recent_payments",
+       "fraud_flag"
+      ]
+     },
+     {
+      "statement": "The policy recommends approval, as it has the highest net value of 0.00 compared to verification (-14.97) and review (-73.45).",
+      "evidence": [
+       "policy_recommendation.action",
+       "net_value_if_approved",
+       "net_value_if_verified",
+       "net_value_if_reviewed"
+      ]
+     },
+     {
+      "statement": "The payment amount is 17.214, which is in the 4th percentile of all payments.",
+      "evidence": [
+       "amount",
+       "amount_percentile"
+      ]
+     },
+     {
+      "statement": "The purchaser and recipient emails both use the 'gmail.com' domain.",
+      "evidence": [
+       "purchaser_email",
+       "recipient_email"
+      ]
+     },
+     {
+      "statement": "The client profile is linked, and this is the first payment seen from this device for the client, with one payment in the last 24 hours and one distinct email used.",
+      "evidence": [
+       "profile_linked",
+       "first_time_this_device_for_client",
+       "payments_last_24h",
+       "distinct_emails_for_client"
+      ]
+     },
+     {
+      "statement": "Several masked count features (C1, C12, C8, C11, C4) have high values (136.0, 83.0, 109.0, 83.0, 24.0 respectively) and positively impact the fraud risk.",
+      "evidence": [
+       "C1",
+       "C12",
+       "C8",
+       "C11",
+       "C4",
+       "impact_log_odds"
+      ]
+     },
+     {
+      "statement": "A masked elapsed-time feature (ca_fp_mean_D4), the debit card type (card6), a masked count feature (C14), the transaction amount (TransactionAmt), and an engineered Vesta feature (uid_fp_mean_V312) negatively impact the fraud risk.",
+      "evidence": [
+       "ca_fp_mean_D4",
+       "card6",
+       "C14",
+       "TransactionAmt",
+       "uid_fp_mean_V312",
+       "impact_log_odds"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "missing_information": [
+     "entire identity / device record (limits understanding of device and identity context)",
+     "device information (limits understanding of device specifics)",
+     "device type (limits understanding of device category)",
+     "browser (id_31) (limits understanding of browser used)"
+    ],
+    "recommendation": "approve",
+    "agrees_with_policy": true,
+    "rationale": "The policy recommends approval because it yields the highest net value (0.00) compared to verification (-14.97) and review (-73.45). Although the fraud score is high (98.5th percentile) and the fraud flag is active, the expected saving from intervention is lower than the capacity cost.",
+    "next_steps_for_analyst": [
+     "The payment is approved by policy, but since fraud_flag is 1, it is logged for post-hoc monitoring due to its small exposure of 17.214. No immediate manual action is required."
+    ]
+   },
+   {
+    "transaction_id": "3432333",
+    "risk_level": "high",
+    "summary": "This payment has a very high fraud score and is flagged for verification, driven by several masked count features and the use of a credit card, with limited client history available.",
+    "observations": [
+     {
+      "statement": "The fraud score is 0.8127, placing it in the 99.0th percentile of recent payments, and the fraud flag is active.",
+      "evidence": [
+       "fraud_score",
+       "score_percentile_vs_recent_payments",
+       "fraud_flag"
+      ]
+     },
+     {
+      "statement": "The policy recommends verification, as it has the highest net value of 7.48 compared to approval (0.00) and review (-36.97).",
+      "evidence": [
+       "policy_recommendation.action",
+       "net_value_if_approved",
+       "net_value_if_verified",
+       "net_value_if_reviewed"
+      ]
+     },
+     {
+      "statement": "The payment amount is 64.554, which is in the 48.5th percentile.",
+      "evidence": [
+       "amount",
+       "amount_percentile"
+      ]
+     },
+     {
+      "statement": "The payment was made using a Visa credit card.",
+      "evidence": [
+       "card_network",
+       "card_type"
+      ]
+     },
+     {
+      "statement": "The device used is a mobile device, specifically a Lenovo PB2-670Y, and the browser is Chrome 61.0 for Android.",
+      "evidence": [
+       "device_type",
+       "device_info",
+       "browser"
+      ]
+     },
+     {
+      "statement": "The client profile is not linked, and there is no information on earlier payments, hours since previous payment, amount vs client average, payments in the last 24 hours, first time device for client, or distinct emails for client.",
+      "evidence": [
+       "profile_linked",
+       "earlier_payments_seen",
+       "hours_since_previous_payment",
+       "amount_vs_client_average",
+       "payments_last_24h",
+       "first_time_this_device_for_client",
+       "distinct_emails_for_client"
+      ]
+     },
+     {
+      "statement": "Several masked count features (C1, C13, C11, C8) have values (9.0, 1.0, 9.0, 7.0 respectively) and positively impact the fraud risk, as does the credit card type (card6).",
+      "evidence": [
+       "C1",
+       "C13",
+       "card6",
+       "C11",
+       "C8",
+       "impact_log_odds"
+      ]
+     },
+     {
+      "statement": "A masked elapsed-time feature (D12), a masked identity/device signal (id_05), the frequency of the card (card1_freq), and a distance feature (dist2) negatively impact the fraud risk.",
+      "evidence": [
+       "D12",
+       "id_05",
+       "card1_freq",
+       "dist2",
+       "impact_log_odds"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "missing_information": [
+     "purchaser email domain (limits understanding of purchaser identity)",
+     "recipient email domain (limits understanding of recipient identity)"
+    ],
+    "recommendation": "verify",
+    "agrees_with_policy": true,
+    "rationale": "The policy recommends verification because it yields the highest net value (7.48) compared to approval (0.00) and review (-36.97). The high fraud score (0.8127) and active fraud flag support the need for intervention.",
+    "next_steps_for_analyst": [
+     "Send the verification challenge to the client and act on its result."
+    ]
+   }
+  ],
+  "audit": [
+   {
+    "observations": 7,
+    "citations": 27,
+    "citations_valid": 27,
+    "numbers_checked": 12,
+    "numbers_traced": 12,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   },
+   {
+    "observations": 8,
+    "citations": 32,
+    "citations_valid": 32,
+    "numbers_checked": 13,
+    "numbers_traced": 13,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   }
+  ]
+ },
+ "Report 3 - low-risk payments": {
+  "engine": "Gemini `gemini-2.5-flash` - output recorded live on 2026-11-22 16:04 UTC for this exact evidence, replayed because no GEMINI_API_KEY is set (add the key to call Gemini live)",
+  "batch_summary": "Both payments, 3410808 and 3412156, exhibit very low fraud scores and are recommended for approval by the policy. Payment 3412156 has missing purchaser email information, but this does not alter the low-risk assessment or policy recommendation.",
+  "call": {
+   "model": "gemini-2.5-flash",
+   "latency_s": 45.9,
+   "models_tried": [
+    "gemini-2.5-flash"
+   ],
+   "prompt_tokens": 3585,
+   "output_tokens": 2144
+  },
+  "reports": [
+   {
+    "transaction_id": "3410808",
+    "risk_level": "low",
+    "summary": "This payment has a very low fraud score and is approved by policy.",
+    "observations": [
+     {
+      "statement": "The fraud score is 0.0004, which is at the 0.5 percentile of recent payments and significantly below the base fraud rate of 0.0355.",
+      "evidence": [
+       "model_output.fraud_score",
+       "model_output.score_percentile_vs_recent_payments",
+       "model_output.base_fraud_rate"
+      ]
+     },
+     {
+      "statement": "The payment amount is 67.95, which is at the 49th percentile, for product W using a Visa debit card.",
+      "evidence": [
+       "payment.amount",
+       "payment.amount_percentile",
+       "payment.product",
+       "payment.card_network",
+       "payment.card_type"
+      ]
+     },
+     {
+      "statement": "The purchaser email domain is hotmail.com.",
+      "evidence": [
+       "payment.purchaser_email"
+      ]
+     },
+     {
+      "statement": "The client profile is linked, with 2 earlier payments seen, and the current payment occurred 127.8 hours after the previous one.",
+      "evidence": [
+       "client_history.profile_linked",
+       "client_history.earlier_payments_seen",
+       "client_history.hours_since_previous_payment"
+      ]
+     },
+     {
+      "statement": "The current amount is 1.6198 times the client's average amount, with 1 payment in the last 24 hours, no new device for the client, and 1 distinct email used by the client.",
+      "evidence": [
+       "client_history.amount_vs_client_average",
+       "client_history.payments_last_24h",
+       "client_history.first_time_this_device_for_client",
+       "client_history.distinct_emails_for_client"
+      ]
+     },
+     {
+      "statement": "Risk drivers increasing the score include a card + billing region fingerprint average of dist1 (608.5, impact 0.11), a dist1 value of 0.0 (impact 0.1), an amount z-score within client history of 1.2207 (impact 0.098), a card + billing region fingerprint average of id_06 of 0.0 (impact 0.068), and an encoded payment-card attribute (card2) of 535.0 (impact 0.054).",
+      "evidence": [
+       "risk_drivers_up.ca_fp_mean_dist1",
+       "risk_drivers_up.dist1",
+       "risk_drivers_up.uid_amt_z",
+       "risk_drivers_up.ca_fp_mean_id_06",
+       "risk_drivers_up.card2"
+      ]
+     },
+     {
+      "statement": "Risk drivers decreasing the score include a masked count feature C13 of 14.0 (impact -0.338), a card2 frequency of 29.0 (impact -0.22), a card + billing region fingerprint average of V283 of 0.36 (impact -0.193), a client profile fingerprint average of amt_cents of 0.95 (impact -0.177), and a client profile fingerprint spread of hour of 11.3725 (impact -0.165).",
+      "evidence": [
+       "risk_drivers_down.C13",
+       "risk_drivers_down.card2_freq",
+       "risk_drivers_down.ca_fp_mean_V283",
+       "risk_drivers_down.uid_fp_mean_amt_cents",
+       "risk_drivers_down.uid_fp_std_hour"
+      ]
+     },
+     {
+      "statement": "The policy recommends 'approve' because it has the highest net value (0.00) compared to 'verify' (-22.99) and 'review' (-84.98).",
+      "evidence": [
+       "policy_recommendation.action",
+       "policy_recommendation.net_value_if_approved",
+       "policy_recommendation.net_value_if_verified",
+       "policy_recommendation.net_value_if_reviewed"
+      ]
+     }
+    ],
+    "assumptions": [
+     "The dist1 value of 0.0, which contributes to increased risk, suggests a specific type of distance, but its exact implication is an inference without further definition.",
+     "The uid_amt_z value of 1.2207 indicates the payment amount is somewhat higher than the client's average, which is a minor risk factor."
+    ],
+    "missing_information": [],
+    "recommendation": "approve",
+    "agrees_with_policy": true,
+    "rationale": "The model's fraud score is very low (0.0004), and the policy's net value calculation clearly favors 'approve' (0.00) over 'verify' (-22.99) and 'review' (-84.98). The risk drivers pushing the score up are minor compared to those pushing it down.",
+    "next_steps_for_analyst": [
+     "No action required; payment is logged for routine monitoring."
+    ]
+   },
+   {
+    "transaction_id": "3412156",
+    "risk_level": "low",
+    "summary": "This payment also has a very low fraud score and is approved by policy, despite missing purchaser email information.",
+    "observations": [
+     {
+      "statement": "The fraud score is 0.0004, which is at the 0.5 percentile of recent payments and significantly below the base fraud rate of 0.0355.",
+      "evidence": [
+       "model_output.fraud_score",
+       "model_output.score_percentile_vs_recent_payments",
+       "model_output.base_fraud_rate"
+      ]
+     },
+     {
+      "statement": "The payment amount is 30.95, which is at the 15th percentile, for product W using a Visa debit card.",
+      "evidence": [
+       "payment.amount",
+       "payment.amount_percentile",
+       "payment.product",
+       "payment.card_network",
+       "payment.card_type"
+      ]
+     },
+     {
+      "statement": "The purchaser email domain is null.",
+      "evidence": [
+       "payment.purchaser_email"
+      ]
+     },
+     {
+      "statement": "The client profile is linked, with 1 earlier payment seen, and the current payment occurred 598.9 hours after the previous one.",
+      "evidence": [
+       "client_history.profile_linked",
+       "client_history.earlier_payments_seen",
+       "client_history.hours_since_previous_payment"
+      ]
+     },
+     {
+      "statement": "The current amount is 1.1927 times the client's average amount, with 1 payment in the last 24 hours, no new device for the client, and 1 distinct email used by the client.",
+      "evidence": [
+       "client_history.amount_vs_client_average",
+       "client_history.payments_last_24h",
+       "client_history.first_time_this_device_for_client",
+       "client_history.distinct_emails_for_client"
+      ]
+     },
+     {
+      "statement": "Risk drivers increasing the score include a client profile fingerprint average of C2 of 5.0 (impact 0.131), an engineered Vesta feature V82 of 0.0 (impact 0.081), a masked count feature C11 of 4.0 (impact 0.074), a masked count feature C2 of 5.0 (impact 0.066), and a card + billing region fingerprint average of id_06 of 0.0 (impact 0.064).",
+      "evidence": [
+       "risk_drivers_up.uid_fp_mean_C2",
+       "risk_drivers_up.V82",
+       "risk_drivers_up.C11",
+       "risk_drivers_up.C2",
+       "risk_drivers_up.ca_fp_mean_id_06"
+      ]
+     },
+     {
+      "statement": "Risk drivers decreasing the score include a masked count feature C13 of 38.0 (impact -0.405), a client profile fingerprint average of C13 of 36.5 (impact -0.231), a card2 frequency of 177.0 (impact -0.18), a card + billing region fingerprint average of V283 of 0.2619 (impact -0.148), and a client profile fingerprint average of dist1 of 6.0 (impact -0.147).",
+      "evidence": [
+       "risk_drivers_down.C13",
+       "risk_drivers_down.uid_fp_mean_C13",
+       "risk_drivers_down.card2_freq",
+       "risk_drivers_down.ca_fp_mean_V283",
+       "risk_drivers_down.uid_fp_mean_dist1"
+      ]
+     },
+     {
+      "statement": "The policy recommends 'approve' because it has the highest net value (0.00) compared to 'verify' (-22.99) and 'review' (-84.99).",
+      "evidence": [
+       "policy_recommendation.action",
+       "policy_recommendation.net_value_if_approved",
+       "policy_recommendation.net_value_if_verified",
+       "policy_recommendation.net_value_if_reviewed"
+      ]
+     }
+    ],
+    "assumptions": [
+     "The absence of a purchaser email domain is a significant piece of missing information, but the policy's recommendation of approval suggests its impact on the overall risk assessment was not sufficient to change the action."
+    ],
+    "missing_information": [
+     "purchaser email domain and its impact on identity verification."
+    ],
+    "recommendation": "approve",
+    "agrees_with_policy": true,
+    "rationale": "The model's fraud score is very low (0.0004), and the policy's net value calculation clearly favors 'approve' (0.00) over 'verify' (-22.99) and 'review' (-84.99). While the purchaser email domain is missing, the overall risk indicators do not suggest a need to override the policy.",
+    "next_steps_for_analyst": [
+     "No action required; payment is logged for routine monitoring."
+    ]
+   }
+  ],
+  "audit": [
+   {
+    "observations": 8,
+    "citations": 30,
+    "citations_valid": 30,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   },
+   {
+    "observations": 8,
+    "citations": 30,
+    "citations_valid": 30,
+    "numbers_checked": 33,
+    "numbers_traced": 33,
+    "untraced_numbers": [],
+    "invalid_citations": [],
+    "issues": [],
+    "policy_disagreement": null,
+    "grounded": true
+   }
+  ]
+ }
+}
