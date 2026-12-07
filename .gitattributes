@@ -1,0 +1,5 @@
+*.ipynb  linguist-language=Jupyter-Notebook
+*.zip    binary
+*.pptx   binary
+*.png    binary
+*.parquet binary

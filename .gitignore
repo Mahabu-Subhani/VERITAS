@@ -1,0 +1,16 @@
+# competition data is not redistributed - upload it to Colab next to the notebook
+train_transactions.csv
+validation_transactions.csv
+column_guide.csv
+*.parquet.tmp
+
+# unpacked model (the shipped copy is veritas_artifacts.zip)
+veritas_artifacts/
+veritas_artifacts_oot/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
