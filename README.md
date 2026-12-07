@@ -1,1 +1,50 @@
-# VERITAS
+# VERITAS / Project Sentinel - AsterPay fraud detection
+
+## Files
+| File | Purpose |
+|---|---|
+| `VERITAS_Sentinel.ipynb` | the notebook (all code is inside it) |
+| `veritas_artifacts.zip` | saved model: 3 LightGBM boosters, encoder, input schema, calibration + policy metadata (`model_meta.json`), reference stats, label-free history of past payments |
+| `sample_input_10.csv` | ten unlabelled payments for testing |
+| `requirements.txt` | dependency versions used |
+| `outputs/` | simulation tables, figures, business recommendation, agent reports |
+
+## Scoring new transactions (no retraining, no Gemini)
+1. Open the notebook in Colab, upload `veritas_artifacts.zip` and your CSV (Files panel).
+2. Run **Cell 0.1**, **Cell 0.2**, then the four **Part 1** library cells.
+3. Run:
+```python
+frame = pd.read_csv("your_file.csv")          # joined, unlabelled records
+scores = predict_transactions(frame)           # TransactionID, fraud_score (0-1), fraud_flag (0/1)
+```
+`fraud_flag = 1` when `fraud_score >= 0.3586` (maximises F1 on out-of-time validation scores).
+Change `FLAG_RECALL_TARGET` in Cell 0.2 and re-run to move the flag (trade-off table: `outputs/recall_tradeoff.csv`).
+Scoring is time-ordered and prefix-invariant: a payment's score uses the shipped history and earlier payments in the same call
+only (score a day's file in one call). Scores on the supplied training / validation rows are in-sample for the shipped model.
+`recommend_actions(frame)` adds the Policy B action (approve / verify / review) per payment.
+
+## Optional agent
+Add Colab secret `GEMINI_API_KEY` (Notebook access on), run Part 8: `analyse_batch(frame)` for 1-10 payments.
+Models tried: `gemini-2.5-flash` -> `gemini-3.5-flash` -> newest flash (API `v1beta`); `GEMINI_MODEL_ID` pins one (e.g. `gemini-4-neon`, run with high thinking).
+Every report is audited against its evidence (numbers traced, citations checked). Without a key the demo shows
+the Gemini output recorded live for the same evidence (`veritas_artifacts/agent_replay.json`, labelled as such),
+else a deterministic report. Only this step uses the network; no label, key or file path is sent.
+
+## Full reproduction
+Upload `train_transactions.csv` and `validation_transactions.csv`, then *Runtime > Run all* (measured ~37 min on a 12-core PC; expect ~60-90 min on a free 2-core Colab CPU, where LightGBM runs ~1.8x slower;
+set `DEEP_ANALYSIS = False` in Cell 0.2 to skip Parts 4b, 4c and 5b, or `QUICK_RETRAIN = True` for a minutes-long code check).
+
+## Rules compliance
+* `isFraud` is used only to train, calibrate and score the replay; it is dropped from inference inputs and never sent to Gemini.
+* All history features are causal (earlier payments only); the shipped history file has no label column.
+* TransactionID is used only to order ties, join and match outputs. No external data or pre-trained fraud models.
+
+## Disclosure of tools and assistance
+Libraries: pandas, numpy, scipy (HiGHS LP solver, statistics), scikit-learn, LightGBM, pyarrow, matplotlib, google-genai (agent only).
+Methods from the literature, implemented here: DeLong AUC variance (Sun & Xu 2014), beta calibration (Kull et al. 2017),
+Saerens-Latinne-Decaestecker EM prior-shift estimation (2002), adjusted classify-and-count (Forman 2008), Mondrian /
+weighted conformal prediction (Vovk; Tibshirani et al. 2019), Murphy Brier decomposition, Spiegelhalter test, Wald SPRT, PSI.
+Reused ideas: frequency encodings of card / address / email / device / client keys were adapted from an earlier
+HistGradientBoosting version of our own pipeline and re-implemented here.
+Development assistance: code drafted with an AI coding assistant (Anthropic Claude) and reviewed by the team.
+Model ids, prompts and agent outputs are shown in Part 8.
