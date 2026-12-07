@@ -1,0 +1,25 @@
+scenario,policy,batch,payments,approve,verify,review,operating_credits,legit_verified,legit_reviewed,fraud_verified,fraud_reviewed,fraud_cases,fraud_loss_if_no_action,loss_prevented,residual_fraud_loss,friction_cost,total_expected_cost,within_limits
+base,No model: approve all,1,10000,10000,0,0,0.0,0,0,0,0,336,53080.02,0.0,53080.02,0.0,53080.02,True
+base,No model: approve all,2,10000,10000,0,0,0.0,0,0,0,0,315,43777.09,0.0,43777.09,0.0,43777.09,True
+base,Policy A: risk bands,1,10000,9713,245,42,413.0,89,0,156,42,336,53080.02,17714.21,35365.81,178.0,35956.81,True
+base,Policy A: risk bands,2,10000,9767,219,14,275.0,104,0,115,14,315,43777.09,10929.25,32847.84,208.0,33330.84,True
+base,Policy B: expected value + shadow prices,1,10000,9705,247,48,439.0,145,16,102,32,336,53080.02,25675.91,27404.11,306.0,28149.11,True
+base,Policy B: expected value + shadow prices,2,10000,9722,221,57,449.0,154,32,67,25,315,43777.09,18121.63,25655.45,340.0,26444.45,True
+base,"Diagnostic A+: amount-blind, paced like B",1,10000,9711,241,48,433.0,88,2,153,46,336,53080.02,18273.73,34806.3,178.0,35417.3,True
+base,"Diagnostic A+: amount-blind, paced like B",2,10000,9709,243,48,435.0,141,6,102,42,315,43777.09,12841.53,30935.56,288.0,31658.56,True
+base,Ref: hindsight-best schedule on same scores*,1,10000,9700,250,50,450.0,144,18,106,32,336,53080.02,25747.34,27332.69,306.0,28088.69,True
+base,Ref: hindsight-best schedule on same scores*,2,10000,9718,226,56,450.0,158,30,68,26,315,43777.09,18042.6,25734.49,346.0,26530.49,True
+base,Ref: perfect-information oracle*,1,10000,9760,170,70,450.0,0,0,170,70,336,53080.02,40335.87,12744.16,0.0,13194.16,True
+base,Ref: perfect-information oracle*,2,10000,9766,162,72,450.0,0,0,162,72,315,43777.09,32846.47,10930.62,0.0,11380.62,True
+stress,No model: approve all,1,10000,10000,0,0,0.0,0,0,0,0,336,53080.02,0.0,53080.02,0.0,53080.02,True
+stress,No model: approve all,2,10000,10000,0,0,0.0,0,0,0,0,315,43777.09,0.0,43777.09,0.0,43777.09,True
+stress,Policy A re-tuned for stress,1,10000,9730,210,60,450.0,81,1,129,59,336,53080.02,13168.58,39911.44,163.0,40524.44,True
+stress,Policy A re-tuned for stress,2,10000,9767,196,37,344.0,104,0,92,37,315,43777.09,8140.74,35636.34,208.0,36188.34,True
+stress,Policy B adjusted (re-priced for stress),1,10000,9744,201,55,421.0,109,21,92,34,336,53080.02,21410.64,31669.39,239.0,32329.39,True
+stress,Policy B adjusted (re-priced for stress),2,10000,9749,191,60,431.0,130,35,61,25,315,43777.09,14980.52,28796.56,295.0,29522.56,True
+stress,Policy B unchanged (base prices + beliefs),1,10000,9705,247,48,439.0,145,16,102,32,336,53080.02,21649.36,31430.66,306.0,32175.66,True
+stress,Policy B unchanged (base prices + beliefs),2,10000,9722,221,57,449.0,154,32,67,25,315,43777.09,15179.79,28597.29,340.0,29386.29,True
+stress,Ref: hindsight-best schedule on same scores*,1,10000,9730,210,60,450.0,118,23,92,37,336,53080.02,22199.84,30880.19,259.0,31589.19,True
+stress,Ref: hindsight-best schedule on same scores*,2,10000,9730,210,60,450.0,144,32,66,28,315,43777.09,15530.77,28246.31,320.0,29016.31,True
+stress,Ref: perfect-information oracle*,1,10000,9730,210,60,450.0,0,0,210,60,336,53080.02,35476.64,17603.39,0.0,18053.39,True
+stress,Ref: perfect-information oracle*,2,10000,9730,210,60,450.0,0,0,210,60,315,43777.09,28222.97,15554.12,0.0,16004.12,True
