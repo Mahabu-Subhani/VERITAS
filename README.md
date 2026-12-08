@@ -1,5 +1,20 @@
 # VERITAS / Project Sentinel - AsterPay fraud detection
 
+![VERITAS 2026 - 4th place](https://img.shields.io/badge/VERITAS%202026-4th%20Place%20%F0%9F%8F%86-FFD700?style=for-the-badge)
+
+> [!IMPORTANT]
+> ### 🏆 4th place in VERITAS 2026
+> **Team Jiggers placed 4th in VERITAS 2026, the AI and Analytics Case Competition organised by the Analytics Club,
+> IIM Calcutta, and is among the competition's prize winners.**
+>
+> The notebook, saved model and outputs here are our final submission, exactly as judged:
+> * **Detect** - a time-ordered LightGBM ensemble with client fingerprints: out-of-time ROC-AUC **0.910**
+>   (95% CI 0.895-0.924), every feature computed from earlier payments only.
+> * **Decide** - Policy B prices every review and verification slot: expected cost **-44%** vs no action
+>   (96,857 -> 54,594 credits), 14,694 credits below risk bands, **99.2%** of the exact LP bound, all caps held.
+> * **Investigate** - an evidence-first Gemini agent whose every report is audited: 7/7 reports grounded,
+>   123/123 numbers traced, 149/149 citations valid.
+
 [![tests](https://github.com/Mahabu-Subhani/VERITAS/actions/workflows/tests.yml/badge.svg)](https://github.com/Mahabu-Subhani/VERITAS/actions/workflows/tests.yml)
 
 ## Presentation and live notebook
