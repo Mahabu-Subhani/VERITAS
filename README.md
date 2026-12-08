@@ -70,6 +70,7 @@ The tests run on every push and pull request: [.github/workflows/tests.yml](.git
 * [docs/results.md](docs/results.md) - model quality, business-simulation costs per policy and batch, statistical checks, each with its source
 * [docs/figures.md](docs/figures.md) - every figure in `outputs/` with what it shows and how to read it
 * [presentation/README.md](presentation/README.md) - slide-by-slide guide to the deck
+* [CONTRIBUTORS.md](CONTRIBUTORS.md) - who did which part
 
 ## Optional agent
 Add Colab secret `GEMINI_API_KEY` (Notebook access on), run Part 8: `analyse_batch(frame)` for 1-10 payments.
