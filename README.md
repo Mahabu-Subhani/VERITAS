@@ -1,5 +1,10 @@
 # VERITAS / Project Sentinel - AsterPay fraud detection
 
+## Presentation and live notebook
+* **Deck:** [presentation/VERITAS_Jiggers_3slide_v3.pptx](presentation/VERITAS_Jiggers_3slide_v3.pptx) - slide-by-slide guide in [presentation/README.md](presentation/README.md)
+* **Run in Colab (view-only link):** https://colab.research.google.com/drive/1FcoYAInRDjTcG6G_uNbjp8hvZc6cgY4D
+* Team Jiggers - VERITAS, IIM Calcutta
+
 ## Files
 | File | Purpose |
 |---|---|
@@ -8,6 +13,7 @@
 | `sample_input_10.csv` | ten unlabelled payments for testing |
 | `requirements.txt` | dependency versions used |
 | `outputs/` | simulation tables, figures, business recommendation, agent reports |
+| `presentation/` | final 3-slide deck and its slide-by-slide guide |
 
 ## Scoring new transactions (no retraining, no Gemini)
 1. Open the notebook in Colab, upload `veritas_artifacts.zip` and your CSV (Files panel).
