@@ -1,6 +1,6 @@
 # VERITAS / Project Sentinel - AsterPay fraud detection
 
-![VERITAS 2026 - 4th place](https://img.shields.io/badge/VERITAS%202026-4th%20Place%20%F0%9F%8F%86-FFD700?style=for-the-badge)
+![VERITAS 2026 - 4th place](https://img.shields.io/badge/VERITAS%202026-4th%20Place%20%F0%9F%8F%86-FFD700?style=for-the-badge) [![License: All rights reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-B22222?style=for-the-badge)](LICENSE)
 
 > [!IMPORTANT]
 > ### 🏆 4th place in VERITAS 2026
@@ -112,3 +112,9 @@ Reused ideas: frequency encodings of card / address / email / device / client ke
 HistGradientBoosting version of our own pipeline and re-implemented here.
 Development assistance: code drafted with an AI coding assistant (Anthropic Claude) and reviewed by the team.
 Model ids, prompts and agent outputs are shown in Part 8.
+
+## License
+**All rights reserved - proprietary.** Copyright (c) 2026 Mahabu Subhani Mohammed and Shivansh Gupta (Team Jiggers).
+This repository is published for viewing only. No part of it - code, notebook, models, methods, documents or slides - may be
+copied, modified, reused, redistributed, used to train AI systems, or submitted elsewhere, in any form, without the written
+permission of the copyright holders. See [LICENSE](LICENSE) for the full terms.

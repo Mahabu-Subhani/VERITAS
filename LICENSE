@@ -1,0 +1,49 @@
+PROPRIETARY LICENSE - ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Mahabu Subhani Mohammed and Shivansh Gupta (Team Jiggers).
+All rights reserved.
+
+This repository and everything in it - including, without limitation, the source
+code, notebooks, trained models and model artifacts, feature-engineering methods,
+decision policies, prompts, documentation, figures, analyses and presentation
+materials (together, the "Work") - is the confidential intellectual property of
+the copyright holders named above.
+
+1. NO LICENSE GRANTED
+   No licence or right of any kind is granted to you under any copyright, patent,
+   trade secret or other intellectual-property right, whether expressly, by
+   implication, by estoppel or otherwise. Making the Work publicly visible does
+   not place it in the public domain and does not make it open source.
+
+2. PROHIBITED USES
+   Without the prior written permission of all copyright holders, you may not, in
+   whole or in part, in any form or by any means:
+   a) copy, reproduce, download for reuse, or redistribute the Work;
+   b) modify, adapt, translate, or create derivative works based on the Work;
+   c) use or run the Work, its models or its methods for any purpose, whether
+      commercial, non-commercial, academic, or competitive (including submitting
+      it, or work derived from it, to any competition, course or assessment);
+   d) sell, sublicense, publish, host, or otherwise make the Work available to
+      others;
+   e) use the Work, or any part of it, to train, fine-tune, evaluate or prompt
+      any machine-learning or artificial-intelligence system;
+   f) remove or alter this notice or any copyright notice in the Work.
+
+3. GITHUB TERMS OF SERVICE
+   The only permissions that exist are those GitHub's Terms of Service require for
+   public repositories: GitHub users may view this repository and fork it within
+   GitHub. A fork grants no further rights; every restriction above continues to
+   apply to any fork or copy.
+
+4. THIRD-PARTY MATERIAL
+   The competition dataset is not included in this repository and remains the
+   property of its owners. Open-source libraries the Work depends on remain under
+   their own licences.
+
+5. NO WARRANTY
+   The Work is provided "as is", without warranty of any kind, express or implied.
+   In no event shall the copyright holders be liable for any claim, damages or
+   other liability arising from or in connection with the Work.
+
+Requests for permission: contact the copyright holders through their GitHub
+profiles, https://github.com/Mahabu-Subhani and https://github.com/ShivG2009.
