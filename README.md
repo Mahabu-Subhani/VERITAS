@@ -1,10 +1,10 @@
 # VERITAS / Project Sentinel - AsterPay fraud detection
 
-![VERITAS 2026 - 4th place](https://img.shields.io/badge/VERITAS%202026-4th%20Place%20%F0%9F%8F%86-FFD700?style=for-the-badge) [![License: All rights reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-B22222?style=for-the-badge)](LICENSE)
+![VERITAS 2026 - 3rd Runner-Up](https://img.shields.io/badge/VERITAS%202026-3rd%20Runner--Up%20%F0%9F%8F%86-FFD700?style=for-the-badge) [![License: All rights reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-B22222?style=for-the-badge)](LICENSE)
 
 > [!IMPORTANT]
-> ### 🏆 4th place in VERITAS 2026
-> **Team Jiggers placed 4th in VERITAS 2026, the AI and Analytics Case Competition organised by the Analytics Club,
+> ### 🏆 3rd Runner-Up in VERITAS 2026
+> **Team Jiggers finished 3rd Runner-Up in VERITAS 2026, the AI and Analytics Case Competition organised by the Analytics Club,
 > IIM Calcutta, and is among the competition's prize winners.**
 >
 > The notebook, saved model and outputs here are our final submission, exactly as judged:
